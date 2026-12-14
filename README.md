@@ -133,8 +133,8 @@ classDiagram
         +int Id
         +string Name
         +int Servings
-        +int? ChefId
-        +int? CategoryId
+        +int ChefId
+        +int CategoryId
         +string? Note
         +List~Ingredient~ Ingredients
     }
@@ -287,8 +287,8 @@ Beställaren sa att förnamn räcker för en kock, och ingen funktion behöver n
 
 | Modell | Fält | Motivering |
 |---|---|---|
-| Recipe | CategoryId | Beställningen kräver kategori. Bara Id:t sparas, själva Category-objektet fylls i vid läsning (`[BsonIgnore]`). |
-| Recipe | ChefId | Kopplar receptet till kocken enligt samma princip som CategoryId. |
+| Recipe | CategoryId | Beställningen kräver kategori. Kopplar receptet till kategorin via id. |
+| Recipe | ChefId | Kopplar receptet till kocken (visas med kockens förnamn på receptsidorna.) |
 | Recipe | Note | Beställningen kräver en valfri anteckning. |
 | Category | Id, Name | Kategorilistan med Övrigt som alltid finns kvar. |
 | Category | WeeklyLimit | Högsta antal gånger per vecka. `null` betyder ingen gräns, och då ges inga varningar. |
