@@ -19,7 +19,17 @@
     }
 </ul>
 
-@* Du behöver bygga ut detta mer: visa kategori, kock och anteckning. *@
+<dl class="row">
+    <dt class="col-sm-2">Kategori</dt>
+    <dd class="col-sm-10">@Model.CategoryName</dd>
+    <dt class="col-sm-2">Kock</dt>
+    <dd class="col-sm-10">@Model.ChefName</dd>
+    @if (!string.IsNullOrWhiteSpace(Model.Note))
+    {
+        <dt class="col-sm-2">Anteckning</dt>
+        <dd class="col-sm-10">@Model.Note</dd>
+    }
+</dl>
 
 <form method="get" asp-action="Details" asp-route-id="@Model.Id" class="row g-2 align-items-end mb-3">
     <div class="col-auto">

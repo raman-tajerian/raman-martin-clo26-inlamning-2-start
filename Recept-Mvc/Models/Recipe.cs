@@ -14,9 +14,6 @@ public class Recipe
 
     public int CategoryId { get; set; } 
 
-    [BsonIgnore]
-    public Category? Category { get; set; }
-
     public int ChefId { get; set; }
     [BsonIgnore]
     public Chef? Chef { get; set; }

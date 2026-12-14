@@ -91,6 +91,10 @@ public class RecipesController : AppController
             Name = recipe.Name,
             OriginalServings = recipe.Servings,
             Servings = shownServings,
+            CategoryName = _categories.GetAll()
+                .FirstOrDefault(c => c.Id == recipe.CategoryId)?.Name ?? "Okänd",
+            ChefName = recipe.Chef?.FirstName,
+            Note = recipe.Note,
             IngredientLines = ingredients
                 .Select(i => $"{_calculator.FormatAmount(i.Amount, i.Unit)} {i.Name}")
                 .ToList(),
