@@ -9,6 +9,6 @@ public class PlannedMeal
     public DateOnly Date { get; set; }
     public int RecipeId { get; set; }
 
-    // Du behöver bygga ut detta mer.
-    // Fundera på om ni vill spara receptets namn här, eller slå upp det via RecipeId.
+    // Receptets namn och kategori slås upp via RecipeId 
+    // så de bara finns på ett ställe och inte blir fel om receptet ändras
 }

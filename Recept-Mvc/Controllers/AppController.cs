@@ -5,20 +5,12 @@ namespace Recept.Controllers;
 /// <summary>
 /// Basklass för controllers. Kör anrop mot tjänsterna och fångar fel direkt här,
 /// så att en sida aldrig kraschar och debuggern inte stannar.
-/// NotImplementedException visar sidan "Inte implementerat ännu".
 /// </summary>
 public abstract class AppController : Controller
 {
     protected IActionResult Run(Func<IActionResult> action)
     {
-        try
-        {
-            return action();
-        }
-        catch (NotImplementedException)
-        {
-            return View("NotImplemented");
-        }
+        return action();
     }
 
     /// <summary>
