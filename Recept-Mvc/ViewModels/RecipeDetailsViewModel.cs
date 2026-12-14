@@ -10,4 +10,7 @@ public class RecipeDetailsViewModel
     public int OriginalServings { get; set; }
     public int Servings { get; set; }
     public List<string> IngredientLines { get; set; } = new();
+    public string CategoryName { get; set; } = "";
+    public string? ChefName { get; set; }
+    public string? Note { get; set; }
 }
