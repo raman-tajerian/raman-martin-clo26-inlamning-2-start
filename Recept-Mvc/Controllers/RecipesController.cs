@@ -36,6 +36,7 @@ public class RecipesController : AppController
         List<Recipe> recipes = string.IsNullOrWhiteSpace(search)
             ? _repository.GetAllRecipes()
             : _repository.SearchByIngredient(search.Trim());
+        ViewData["Categories"] = _categories.GetAll();
         return View(recipes);
     });
 

@@ -2,6 +2,7 @@
 @{
     ViewData["Title"] = "Recept";
     string? search = ViewData["Search"] as string;
+    List<Category> categories = ViewData["Categories"] as List<Category> ?? new();
 }
 
 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -30,7 +31,7 @@ else
 {
     <table class="table">
         <thead>
-            <tr><th>Namn</th><th>Portioner</th><th></th></tr>
+            <tr><th>Namn</th><th>Portioner</th><th>Kategori</th><th>Kock</th><th></th></tr>
         </thead>
         <tbody>
             @foreach (Recipe recipe in Model)
@@ -38,7 +39,8 @@ else
                 <tr>
                     <td>@recipe.Name</td>
                     <td>@recipe.Servings</td>
-                    @* Du behöver bygga ut detta mer: visa kategori och kock när modellen har dem. *@
+                    <td>@(categories.FirstOrDefault(c => c.Id == recipe.CategoryId)?.Name ?? "-")</td>
+                    <td>@(recipe.Chef?.FirstName ?? "-")</td>
                     <td class="text-end">
                         <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@recipe.Id">Visa</a>
                         <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@recipe.Id">Ta bort</a>
